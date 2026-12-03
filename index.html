@@ -1,1 +1,298 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taylor Schwalje | Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0b1120;
+            color: #e2e8f0;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 10%;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        nav h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 12%;
+        }
+
+        .hero p:first-child {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 72px);
+            line-height: 1.15;
+            margin: 15px 0;
+        }
+
+        .hero h2 {
+            color: #94a3b8;
+            font-size: 26px;
+            font-weight: normal;
+        }
+
+        .hero .intro {
+            max-width: 600px;
+            margin-top: 20px;
+            color: #94a3b8;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 24px;
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+            text-decoration: none;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        .button:hover {
+            background: #38bdf8;
+            color: #0b1120;
+        }
+
+        section {
+            padding: 75px 12%;
+        }
+
+        section h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #38bdf8;
+        }
+
+        .about {
+            background: #111c30;
+        }
+
+        .about p {
+            max-width: 750px;
+            color: #cbd5e1;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background: #111c30;
+            border: 1px solid #263449;
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .project-card h3 {
+            color: #f8fafc;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #38bdf8;
+            font-size: 13px;
+            margin-top: 15px;
+            margin-right: 8px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: #1e293b;
+            padding: 10px 18px;
+            border-radius: 6px;
+            color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #1e293b;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 20px 6%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 14px;
+            }
+
+            section, .hero {
+                padding: 60px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>TS.</h2>
+        <div>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <p>WELCOME TO MY PORTFOLIO</p>
+        <h1>Hi, I'm Taylor Schwalje.</h1>
+        <h2>Computer Information Systems Student & Developer</h2>
+        <p class="intro">
+            I'm a student at Husson University interested in software
+            development, game development, and building creative
+            technology projects.
+        </p>
+        <a href="#projects" class="button">Explore My Projects →</a>
+    </header>
+
+    <section class="about" id="about">
+        <h2>About Me</h2>
+        <p>
+            I'm currently studying Computer Information Systems at
+            Husson University. I enjoy exploring different areas of
+            technology, developing applications, working with databases,
+            and creating interactive experiences.
+            I'm always looking to learn new skills and take on projects
+            that challenge me.
+        </p>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="projects">
+
+            <div class="project-card">
+                <h3>Fantasy Football Database</h3>
+                <p>
+                    Designed and developed a SQL database for a fantasy
+                    football application, including users, players,
+                    teams, and rosters.
+                </p>
+                <span class="tag">SQL</span>
+                <span class="tag">Database Design</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Unity Game Development</h3>
+                <p>
+                    Developed interactive games and gameplay mechanics
+                    using Unity, C#, physics, and scripting.
+                </p>
+                <span class="tag">Unity</span>
+                <span class="tag">C#</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Unreal Engine Projects</h3>
+                <p>
+                    Created interactive environments, landscapes,
+                    level designs, and gameplay mechanics using
+                    Unreal Engine.
+                </p>
+                <span class="tag">Unreal Engine</span>
+                <span class="tag">Blueprints</span>
+            </div>
+
+            <div class="project-card">
+                <h3>Virtual Reality Experience</h3>
+                <p>
+                    Developed a VR lightsaber game prototype using
+                    Meta Quest 3 and ShapesXR, exploring interactive
+                    virtual reality experiences.
+                </p>
+                <span class="tag">VR</span>
+                <span class="tag">ShapesXR</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about" id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills">
+            <span class="skill">C#</span>
+            <span class="skill">SQL</span>
+            <span class="skill">Unity</span>
+            <span class="skill">Unreal Engine</span>
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">GitHub</span>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <p>
+            Interested in connecting or collaborating?
+            Feel free to reach out.
+        </p>
+        <a href="https://github.com/schwaljeT14"
+           class="button" target="_blank">GitHub Profile</a>
+    </section>
+
+    <footer>
+        <p>© 2026 Taylor Schwalje | Developer Portfolio</p>
+    </footer>
+
+</body>
+</html>
