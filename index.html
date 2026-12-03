@@ -1,298 +1,132 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taylor Schwalje | Developer Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+    padding: 30px;
+    background: #111c30;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    transition: transform 0.25s ease, border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
 
-        body {
-            background: #0b1120;
-            color: #e2e8f0;
-            font-family: Arial, sans-serif;
-            line-height: 1.7;
-        }
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 10%;
-            border-bottom: 1px solid #1e293b;
-        }
+.project-number {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
 
-        nav h2 {
-            color: #38bdf8;
-        }
+.project-card h3 {
+    color: #f8fafc;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
 
-        nav a {
-            color: #cbd5e1;
-            text-decoration: none;
-            margin-left: 25px;
-        }
+.project-card p {
+    color: #94a3b8;
+    font-size: 15px;
+    flex-grow: 1;
+}
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
 
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 80px 12%;
-        }
+.tag {
+    background: #1e293b;
+    color: #38bdf8;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+}
 
-        .hero p:first-child {
-            color: #38bdf8;
-            font-weight: bold;
-        }
 
-        h1 {
-            font-size: clamp(42px, 7vw, 72px);
-            line-height: 1.15;
-            margin: 15px 0;
-        }
 
-        .hero h2 {
-            color: #94a3b8;
-            font-size: 26px;
-            font-weight: normal;
-        }
+<section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="projects">
 
-        .hero .intro {
-            max-width: 600px;
-            margin-top: 20px;
-            color: #94a3b8;
-        }
-
-        .button {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 12px 24px;
-            border: 1px solid #38bdf8;
-            color: #38bdf8;
-            text-decoration: none;
-            border-radius: 6px;
-            width: fit-content;
-        }
-
-        .button:hover {
-            background: #38bdf8;
-            color: #0b1120;
-        }
-
-        section {
-            padding: 75px 12%;
-        }
-
-        section h2 {
-            font-size: 32px;
-            margin-bottom: 25px;
-            color: #38bdf8;
-        }
-
-        .about {
-            background: #111c30;
-        }
-
-        .about p {
-            max-width: 750px;
-            color: #cbd5e1;
-        }
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .project-card {
-            background: #111c30;
-            border: 1px solid #263449;
-            border-radius: 10px;
-            padding: 25px;
-        }
-
-        .project-card h3 {
-            color: #f8fafc;
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: #94a3b8;
-        }
-
-        .tag {
-            display: inline-block;
-            color: #38bdf8;
-            font-size: 13px;
-            margin-top: 15px;
-            margin-right: 8px;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .skill {
-            background: #1e293b;
-            padding: 10px 18px;
-            border-radius: 6px;
-            color: #cbd5e1;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #1e293b;
-            color: #64748b;
-        }
-
-        @media (max-width: 600px) {
-            nav {
-                padding: 20px 6%;
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            nav a {
-                margin-left: 10px;
-                font-size: 14px;
-            }
-
-            section, .hero {
-                padding: 60px 7%;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <nav>
-        <h2>TS.</h2>
-        <div>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
-
-    <header class="hero">
-        <p>WELCOME TO MY PORTFOLIO</p>
-        <h1>Hi, I'm Taylor Schwalje.</h1>
-        <h2>Computer Information Systems Student & Developer</h2>
-        <p class="intro">
-            I'm a student at Husson University interested in software
-            development, game development, and building creative
-            technology projects.
-        </p>
-        <a href="#projects" class="button">Explore My Projects →</a>
-    </header>
-
-    <section class="about" id="about">
-        <h2>About Me</h2>
-        <p>
-            I'm currently studying Computer Information Systems at
-            Husson University. I enjoy exploring different areas of
-            technology, developing applications, working with databases,
-            and creating interactive experiences.
-            I'm always looking to learn new skills and take on projects
-            that challenge me.
-        </p>
-    </section>
-
-    <section id="projects">
-        <h2>Featured Projects</h2>
-        <div class="projects">
-
-            <div class="project-card">
-                <h3>Fantasy Football Database</h3>
-                <p>
-                    Designed and developed a SQL database for a fantasy
-                    football application, including users, players,
-                    teams, and rosters.
-                </p>
-                <span class="tag">SQL</span>
-                <span class="tag">Database Design</span>
-            </div>
-
-            <div class="project-card">
-                <h3>Unity Game Development</h3>
-                <p>
-                    Developed interactive games and gameplay mechanics
-                    using Unity, C#, physics, and scripting.
-                </p>
+        <div class="project-card">
+            <span class="project-number">01 / GAME DEVELOPMENT</span>
+            <h3>Endless Runner Car Game</h3>
+            <p>
+                Developed a 3D endless runner featuring a player-controlled
+                race car. Implemented C# scripting for car movement,
+                lane switching, obstacle interactions, coin collection,
+                and dynamic road recycling.
+            </p>
+            <div class="project-tags">
                 <span class="tag">Unity</span>
                 <span class="tag">C#</span>
+                <span class="tag">Game Development</span>
             </div>
+        </div>
 
-            <div class="project-card">
-                <h3>Unreal Engine Projects</h3>
-                <p>
-                    Created interactive environments, landscapes,
-                    level designs, and gameplay mechanics using
-                    Unreal Engine.
-                </p>
-                <span class="tag">Unreal Engine</span>
-                <span class="tag">Blueprints</span>
+        <div class="project-card">
+            <span class="project-number">02 / DATABASE DEVELOPMENT</span>
+            <h3>Fantasy Football Database</h3>
+            <p>
+                Designed and developed a relational SQL database
+                for a fantasy football application. Structured
+                data to manage user accounts, players, teams,
+                and rosters.
+            </p>
+            <div class="project-tags">
+                <span class="tag">SQL</span>
+                <span class="tag">Database Design</span>
+                <span class="tag">Data Management</span>
             </div>
+        </div>
 
-            <div class="project-card">
-                <h3>Virtual Reality Experience</h3>
-                <p>
-                    Developed a VR lightsaber game prototype using
-                    Meta Quest 3 and ShapesXR, exploring interactive
-                    virtual reality experiences.
-                </p>
-                <span class="tag">VR</span>
+        <div class="project-card">
+            <span class="project-number">03 / VIRTUAL REALITY</span>
+            <h3>VR Lightsaber Prototype</h3>
+            <p>
+                Developed a virtual reality prototype exploring
+                interactive lightsaber gameplay. Focused on
+                player interaction and deflecting incoming
+                projectiles in a VR environment.
+            </p>
+            <div class="project-tags">
+                <span class="tag">Meta Quest 3</span>
                 <span class="tag">ShapesXR</span>
+                <span class="tag">VR</span>
             </div>
-
         </div>
-    </section>
 
-    <section class="about" id="skills">
-        <h2>Technical Skills</h2>
-        <div class="skills">
-            <span class="skill">C#</span>
-            <span class="skill">SQL</span>
-            <span class="skill">Unity</span>
-            <span class="skill">Unreal Engine</span>
-            <span class="skill">HTML</span>
-            <span class="skill">CSS</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">GitHub</span>
+        <div class="project-card">
+            <span class="project-number">04 / SOFTWARE DEVELOPMENT</span>
+            <h3>Battleship Game</h3>
+            <p>
+                Developed a Battleship game using Python.
+                Implemented the game's core logic and explored
+                programming concepts through an interactive
+                game project.
+            </p>
+            <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">PyCharm</span>
+                <span class="tag">Game Logic</span>
+            </div>
         </div>
-    </section>
 
-    <section id="contact">
-        <h2>Get In Touch</h2>
-        <p>
-            Interested in connecting or collaborating?
-            Feel free to reach out.
-        </p>
-        <a href="https://github.com/schwaljeT14"
-           class="button" target="_blank">GitHub Profile</a>
-    </section>
-
-    <footer>
-        <p>© 2026 Taylor Schwalje | Developer Portfolio</p>
-    </footer>
-
-</body>
-</html>
+    </div>
+</section>
