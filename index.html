@@ -1,375 +1,218 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Taylor Schwalje, Computer Information Systems student and developer.">
-    <title>Taylor Schwalje | Developer Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Taylor Schwalje, Computer Information Systems student and developer.">
+<title>Taylor Schwalje | Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF0F5; --card:#FFFFFF; --ink:#101A2C; --muted:#586174;
+  --asphalt:#1B2438; --cobalt:#2B46F2; --signal:#FFC62E; --line:#D3D9E4;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+.layout{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:340px 1fr;gap:72px}
 
-        html {
-            scroll-behavior: smooth;
-        }
+/* left column */
+.intro{position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.intro h1{font:800 clamp(3rem,6vw,4.4rem)/.95 var(--head);letter-spacing:-.03em}
+.role{margin-top:18px;font:500 1.1rem var(--head)}
+.intro .blurb{margin-top:14px;color:var(--muted);max-width:32ch}
+nav{margin-top:34px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+nav a{font-weight:500;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--signal)}
+.links{margin-top:28px;display:flex;gap:18px}
+.links a{font-weight:500;text-decoration:none;border-bottom:2px solid var(--signal);padding-bottom:1px}
+.links a:hover{background:var(--signal)}
 
-        body {
-            background: #0b1120;
-            color: #e2e8f0;
-            font-family: Arial, sans-serif;
-            line-height: 1.7;
-        }
+/* right column */
+main{padding:72px 0 100px}
+.block{margin-bottom:84px}
+.block>h2{font:800 clamp(1.8rem,3.4vw,2.4rem)/1.1 var(--head);letter-spacing:-.02em;margin-bottom:20px}
+.about p{max-width:60ch}
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 10%;
-            border-bottom: 1px solid #1e293b;
-            position: sticky;
-            top: 0;
-            background: rgba(11, 17, 32, 0.96);
-            z-index: 10;
-        }
+/* road timeline */
+.road{position:relative;padding-left:64px}
+.road::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;border-radius:11px;
+  background:
+   repeating-linear-gradient(to bottom,var(--signal) 0 16px,transparent 16px 34px) center/4px 100% no-repeat,
+   var(--asphalt)}
+.stop{position:relative;margin-bottom:64px}
+.stop:last-child{margin-bottom:0}
+.year{position:absolute;left:-64px;top:6px}
+.year::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;
+  background:var(--paper);border:5px solid var(--cobalt)}
+.stop.live .year::before{border-color:var(--signal);background:var(--asphalt)}
+.when{display:block;margin:0 0 12px;font:500 .95rem var(--head);color:var(--muted)}
+.project{background:var(--card);border-radius:18px;overflow:hidden;
+  box-shadow:0 1px 0 var(--line),0 18px 40px -26px rgba(16,26,44,.45)}
+.project+.project{margin-top:24px}
+.shot{aspect-ratio:16/8;background:repeating-linear-gradient(135deg,#E3E8F1 0 14px,#EBEFF6 14px 28px);
+  display:grid;place-items:center;padding:12px;text-align:center;color:var(--muted);font-size:.9rem}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:26px 30px 30px}
+.body h3{font:800 clamp(1.5rem,2.6vw,1.9rem)/1.15 var(--head);letter-spacing:-.02em}
+.kind{margin-top:4px;color:var(--muted);font-size:.95rem}
+.status{display:inline-block;margin-top:10px;font-size:.88rem;font-weight:500;background:var(--signal);border-radius:6px;padding:2px 10px}
+.body p.desc{margin-top:14px;max-width:62ch}
+.tags{list-style:none;padding:0;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:.88rem;font-weight:500;background:var(--paper);border-radius:6px;padding:4px 10px}
 
-        nav h2 {
-            color: #38bdf8;
-        }
+/* skills and contact */
+.skills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.skills li{background:var(--card);border-radius:8px;padding:8px 16px;font-weight:500;box-shadow:0 1px 0 var(--line)}
+.contact p{max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.button{display:inline-block;margin-top:22px;padding:12px 24px;background:var(--ink);color:#fff;border-radius:8px;text-decoration:none;font-weight:500}
+.button:hover{background:var(--cobalt)}
 
-        nav a {
-            color: #cbd5e1;
-            text-decoration: none;
-            margin-left: 25px;
-            transition: color 0.2s ease;
-        }
+footer{max-width:1180px;margin:0 auto;padding:0 28px 60px;color:var(--muted);font-size:.9rem}
 
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 80px 12%;
-        }
-
-        .hero p:first-child {
-            color: #38bdf8;
-            font-weight: bold;
-        }
-
-        h1 {
-            font-size: clamp(42px, 7vw, 72px);
-            line-height: 1.15;
-            margin: 15px 0;
-        }
-
-        .hero h2 {
-            color: #94a3b8;
-            font-size: 26px;
-            font-weight: normal;
-        }
-
-        .hero .intro {
-            max-width: 600px;
-            margin-top: 20px;
-            color: #94a3b8;
-        }
-
-        .button {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 12px 24px;
-            border: 1px solid #38bdf8;
-            color: #38bdf8;
-            text-decoration: none;
-            border-radius: 6px;
-            width: fit-content;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .button:hover {
-            background: #38bdf8;
-            color: #0b1120;
-        }
-
-        section {
-            padding: 75px 12%;
-        }
-
-        section h2 {
-            font-size: 32px;
-            margin-bottom: 25px;
-            color: #38bdf8;
-        }
-
-        .about {
-            background: #111c30;
-        }
-
-        .about p {
-            max-width: 750px;
-            color: #cbd5e1;
-        }
-
-        /* PROJECT CARDS */
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            min-height: 280px;
-            padding: 30px;
-            background: #111c30;
-            border: 1px solid #263449;
-            border-radius: 14px;
-            transition: transform 0.25s ease,
-                        border-color 0.25s ease,
-                        box-shadow 0.25s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-6px);
-            border-color: #38bdf8;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .project-number {
-            color: #38bdf8;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 18px;
-        }
-
-        .project-card h3 {
-            color: #f8fafc;
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: #94a3b8;
-            font-size: 15px;
-            flex-grow: 1;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 22px;
-        }
-
-        .tag {
-            display: inline-block;
-            background: #1e293b;
-            color: #7dd3fc;
-            padding: 5px 11px;
-            border-radius: 5px;
-            font-size: 12px;
-        }
-
-        /* SKILLS */
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .skill {
-            background: #1e293b;
-            padding: 10px 18px;
-            border-radius: 6px;
-            color: #cbd5e1;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #1e293b;
-            color: #64748b;
-        }
-
-        @media (max-width: 600px) {
-            nav {
-                padding: 20px 6%;
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            nav div {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 12px;
-            }
-
-            nav a {
-                margin-left: 0;
-                font-size: 14px;
-            }
-
-            section, .hero {
-                padding: 60px 7%;
-            }
-
-            .project-card {
-                min-height: 0;
-            }
-        }
-    </style>
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .intro{position:static;height:auto;padding:56px 0 0}
+  nav{flex-direction:row;flex-wrap:wrap;gap:6px 20px}
+  main{padding-top:48px}
+  .road{padding-left:48px}
+  .year{left:-48px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
 
-    <nav>
-        <h2>TS.</h2>
-        <div>
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-        </div>
+<div class="layout">
+  <header class="intro">
+    <h1>Taylor Schwalje</h1>
+    <p class="role">Computer Information Systems Student and Developer</p>
+    <p class="blurb">Junior at Husson University.</p>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <div class="links">
+      <a href="https://github.com/schwaljeT14" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
 
-    <header class="hero">
-        <p>WELCOME TO MY PORTFOLIO</p>
-        <h1>Hi, I'm Taylor Schwalje.</h1>
-        <h2>Computer Information Systems Student &amp; Developer</h2>
-        <p class="intro">
-            I'm a student at Husson University interested in software
-            development, game development, and building creative
-            technology projects.
-        </p>
-        <a href="#projects" class="button">Explore My Projects &rarr;</a>
-    </header>
-
-    <section class="about" id="about">
-        <h2>About Me</h2>
-        <p>
-            I'm currently studying Computer Information Systems at
-            Husson University. I enjoy exploring different areas of
-            technology, developing applications, working with databases,
-            and creating interactive experiences. I'm always looking to
-            learn new skills and take on projects that challenge me.
-        </p>
+  <main>
+    <section class="block about" id="about">
+      <h2>About Me</h2>
+      <p>I'm studying Computer Information Systems at Husson University. I like software development, game development, and building creative technology projects. I enjoy working with databases and making interactive experiences, and I look for projects that push me to learn something new.</p>
     </section>
 
-    <section id="projects">
-        <h2>Featured Projects</h2>
+    <section class="block" id="projects">
+      <h2>Projects</h2>
 
-        <div class="projects">
+      <!-- To add a picture, replace the <div class="shot">...</div> with:
+           <div class="shot"><img src="images/your-file.png" alt="Describe the screenshot"></div> -->
+      <div class="road">
 
-            <div class="project-card">
-                <span class="project-number">01 / GAME DEVELOPMENT</span>
-                <h3>Endless Runner Car Game</h3>
-                <p>
-                    Developed a 3D endless runner featuring a
-                    player-controlled race car. Implemented C# scripting
-                    for car movement, lane switching, obstacle interactions,
-                    coin collection, and dynamic road recycling.
-                </p>
-                <div class="project-tags">
-                    <span class="tag">Unity</span>
-                    <span class="tag">C#</span>
-                    <span class="tag">Game Development</span>
-                </div>
+        <article class="stop">
+          <div class="year"></div>
+          <span class="when">Freshman Year of College</span>
+          <div class="project">
+            <div class="shot">Battleship screenshot goes here</div>
+            <div class="body">
+              <h3>Battleship</h3>
+              <p class="kind">Python in PyCharm</p>
+              <p class="desc">A Battleship game written in Python. I built the core game logic and used the project to practice programming concepts through an interactive game.</p>
+              <ul class="tags"><li>Python</li><li>PyCharm</li><li>Game logic</li></ul>
             </div>
+          </div>
+        </article>
 
-            <div class="project-card">
-                <span class="project-number">02 / DATABASE DEVELOPMENT</span>
-                <h3>Fantasy Football Database</h3>
-                <p>
-                    Designed and developed a relational SQL database
-                    for a fantasy football application. Structured
-                    data to manage user accounts, players, teams,
-                    and rosters.
-                </p>
-                <div class="project-tags">
-                    <span class="tag">SQL</span>
-                    <span class="tag">Database Design</span>
-                    <span class="tag">Data Management</span>
-                </div>
+        <article class="stop">
+          <div class="year"></div>
+          <span class="when">Sophomore Year of College</span>
+          <div class="project">
+            <div class="shot">Schema diagram or query results go here</div>
+            <div class="body">
+              <h3>Fantasy Football Database</h3>
+              <p class="kind">SQL</p>
+              <p class="desc">A relational SQL database for a fantasy football league. I structured the data to manage user accounts, players, teams, and rosters.</p>
+              <ul class="tags"><li>SQL</li><li>Database design</li><li>Data management</li></ul>
             </div>
-
-            <div class="project-card">
-                <span class="project-number">03 / VIRTUAL REALITY</span>
-                <h3>VR Lightsaber Prototype</h3>
-                <p>
-                    Developed a virtual reality prototype exploring
-                    interactive lightsaber gameplay. Focused on
-                    player interaction and deflecting incoming
-                    projectiles in a VR environment.
-                </p>
-                <div class="project-tags">
-                    <span class="tag">Meta Quest 3</span>
-                    <span class="tag">ShapesXR</span>
-                    <span class="tag">Virtual Reality</span>
-                </div>
+          </div>
+          <div class="project">
+            <div class="shot">VR prototype screenshot goes here</div>
+            <div class="body">
+              <h3>VR Lightsaber Prototype</h3>
+              <p class="kind">Virtual reality</p>
+              <p class="desc">A virtual reality prototype that explores lightsaber gameplay. It focuses on player interaction and deflecting incoming projectiles in a VR space.</p>
+              <ul class="tags"><li>Meta Quest 3</li><li>ShapesXR</li><li>Virtual reality</li></ul>
             </div>
+          </div>
+        </article>
 
-            <div class="project-card">
-                <span class="project-number">04 / SOFTWARE DEVELOPMENT</span>
-                <h3>Battleship Game</h3>
-                <p>
-                    Developed a Battleship game using Python.
-                    Implemented the game's core logic and explored
-                    programming concepts through an interactive
-                    game project.
-                </p>
-                <div class="project-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">PyCharm</span>
-                    <span class="tag">Game Logic</span>
-                </div>
+        <article class="stop live">
+          <div class="year"></div>
+          <span class="when">Junior Year of College</span>
+          <div class="project">
+            <div class="shot">Runaway Race gameplay screenshot goes here</div>
+            <div class="body">
+              <h3>Runaway Race</h3>
+              <p class="kind">3D endless runner in Unity</p>
+              <p class="desc">A 3D endless runner game similar to Subway Surfers or Temple Run. I wrote the C# scripts for car movement, lane switching, obstacle collisions, coin collection, and road recycling.</p>
+              <ul class="tags"><li>Unity</li><li>C#</li><li>Game development</li></ul>
             </div>
+          </div>
+          <div class="project">
+            <div class="shot">Workout app screenshots go here</div>
+            <div class="body">
+              <h3>Workout App</h3>
+              <p class="kind">iPhone lifting app in Xcode</p>
+              <p class="desc">An iOS app for lifters with a tab bar for Home, Previous Workouts, and Profile, so you can log training and look back at past sessions.</p>
+              <ul class="tags"><li>Xcode</li><li>UIKit</li><li>iOS</li></ul>
+            </div>
+          </div>
+          <div class="project">
+            <div class="shot">Unreal racing game screenshot goes here</div>
+            <div class="body">
+              <h3>Racing Game</h3>
+              <p class="kind">Unreal Engine</p>
+              <span class="status">In progress</span>
+              <p class="desc">A racing game built in Unreal Engine. It is still under development, and I will add to this page as new tracks and features come together.</p>
+              <ul class="tags"><li>Unreal Engine</li><li>Racing game</li></ul>
+            </div>
+          </div>
+        </article>
 
-        </div>
+      </div>
     </section>
 
-    <section class="about" id="skills">
-        <h2>Technical Skills</h2>
-        <div class="skills">
-            <span class="skill">C#</span>
-            <span class="skill">SQL</span>
-            <span class="skill">Python</span>
-            <span class="skill">Unity</span>
-            <span class="skill">Unreal Engine</span>
-            <span class="skill">HTML</span>
-            <span class="skill">CSS</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">GitHub</span>
-        </div>
+    <section class="block" id="skills">
+      <h2>Technical skills</h2>
+      <ul class="skills">
+        <li>C#</li><li>SQL</li><li>Python</li><li>Unity</li><li>Unreal Engine</li>
+        <li>Xcode</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub</li>
+      </ul>
     </section>
 
-    <section id="contact">
-        <h2>Get In Touch</h2>
-        <p>
-            Interested in connecting or collaborating?
-            Feel free to reach out.
-        </p>
-        <a href="https://github.com/schwaljeT14"
-           class="button"
-           target="_blank"
-           rel="noopener noreferrer">GitHub Profile</a>
+    <section class="block contact" id="contact">
+      <h2>Get in touch</h2>
+      <p>Want to connect or work together? Reach out on GitHub, LinkedIn, or by email.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/schwaljeT14" target="_blank" rel="noopener noreferrer">Open my GitHub profile</a>
+        <a class="button" href="https://www.linkedin.com/in/YOUR-LINKEDIN-NAME" target="_blank" rel="noopener noreferrer">Open my LinkedIn profile</a>
+        <a class="button" href="mailto:taylorschwalje@gmail.com">taylorschwalje@gmail.com</a>
+      </div>
     </section>
+  </main>
+</div>
 
-    <footer>
-        <p>&copy; 2026 Taylor Schwalje | Developer Portfolio</p>
-    </footer>
-
+<footer>&copy; 2026 Taylor Schwalje</footer>
 </body>
 </html>
