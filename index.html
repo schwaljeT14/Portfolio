@@ -59,6 +59,12 @@ main{padding:72px 0 100px}
 .project{background:var(--card);border-radius:18px;overflow:hidden;
   box-shadow:0 1px 0 var(--line),0 18px 40px -26px rgba(16,26,44,.45)}
 .project+.project{margin-top:24px}
+.shot.pic,.shot.vid,.shot.duo{padding:0}
+.shot.pic{aspect-ratio:4/3}
+.shot.vid{aspect-ratio:16/9;background:var(--asphalt)}
+.shot.vid video{width:100%;height:100%;display:block;object-fit:contain}
+.shot.duo{aspect-ratio:16/10;grid-template-columns:1fr 1fr;gap:2px;background:var(--card)}
+.shot+.shot{margin-top:2px}
 .shot{aspect-ratio:16/8;background:repeating-linear-gradient(135deg,#E3E8F1 0 14px,#EBEFF6 14px 28px);
   display:grid;place-items:center;padding:12px;text-align:center;color:var(--muted);font-size:.9rem}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
@@ -126,7 +132,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 60px;color:var(--muted);fon
           <div class="year"></div>
           <span class="when">Freshman Year of College</span>
           <div class="project">
-            <div class="shot">Battleship screenshot goes here</div>
+            <div class="shot pic"><img src="images/battleship.jpg" alt="Battleship game running in PyCharm, showing a player board and a guess board with the prompt to enter an attack coordinate"></div>
             <div class="body">
               <h3>Battleship</h3>
               <p class="kind">Python in PyCharm</p>
@@ -163,7 +169,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 60px;color:var(--muted);fon
           <div class="year"></div>
           <span class="when">Junior Year of College</span>
           <div class="project">
-            <div class="shot">Runaway Race gameplay screenshot goes here</div>
+            <div class="shot vid"><video controls muted loop playsinline preload="metadata" poster="images/runaway-race-poster.jpg"><source src="images/runaway-race-gameplay.mp4" type="video/mp4"></video></div>
+            <div class="shot pic"><img src="images/runaway-race-editor.jpg" alt="The Runaway Race project open in Unity, with the Game Over screen showing a final score and a Restart button"></div>
             <div class="body">
               <h3>Runaway Race</h3>
               <p class="kind">3D endless runner in Unity</p>
@@ -172,12 +179,25 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 60px;color:var(--muted);fon
             </div>
           </div>
           <div class="project">
-            <div class="shot">Workout app screenshots go here</div>
+            <div class="shot pic"><img src="images/workout-app.jpg" alt="The workout app open in Xcode, showing the storyboard screens and the ProfileController code"></div>
             <div class="body">
               <h3>Workout App</h3>
               <p class="kind">iPhone lifting app in Xcode</p>
               <p class="desc">An iOS app for lifters with a tab bar for Home, Previous Workouts, and Profile, so you can log training and look back at past sessions.</p>
-              <ul class="tags"><li>Xcode</li><li>UIKit</li><li>iOS</li></ul>
+              <ul class="tags"><li>Xcode</li><li>Blender</li><li>UIKit</li><li>iOS</li></ul>
+            </div>
+          </div>
+          <div class="project">
+            <div class="shot duo">
+              <img src="images/speaker.jpg" alt="A 3D modeled wooden speaker cabinet made in Blender">
+              <img src="images/guitar.jpg" alt="A 3D modeled acoustic guitar made in Blender">
+            </div>
+            <div class="body">
+              <h3>Blender Props Project</h3>
+              <p class="kind">3D modeling in Blender</p>
+              <span class="status">Record player in progress</span>
+              <p class="desc">A class assignment where I designed three similar items as 3D props. The speaker and the guitar are finished, and I am working on the record player.</p>
+              <ul class="tags"><li>Blender</li><li>3D modeling</li><li>Props</li></ul>
             </div>
           </div>
           <div class="project">
@@ -208,7 +228,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 60px;color:var(--muted);fon
       <p>Want to connect or work together? Reach out on GitHub, LinkedIn, or by email.</p>
       <div class="actions">
         <a class="button" href="https://github.com/schwaljeT14" target="_blank" rel="noopener noreferrer">Open my GitHub profile</a>
-        <a class="button" href="https://www.linkedin.com/in/YOUR-LINKEDIN-NAME" target="_blank" rel="noopener noreferrer">Open my LinkedIn profile</a>
+        <a class="button" href="https://www.linkedin.com/in/taylor-schwalje" target="_blank" rel="noopener noreferrer">Open my LinkedIn profile</a>
         <a class="button" href="mailto:taylorschwalje@gmail.com">taylorschwalje@gmail.com</a>
       </div>
     </section>
@@ -218,3 +238,4 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 60px;color:var(--muted);fon
 <footer>&copy; 2026 Taylor Schwalje</footer>
 </body>
 </html>
+
