@@ -66,6 +66,9 @@ main{padding:72px 0 100px}
 .shot.duo{aspect-ratio:16/10;grid-template-columns:1fr 1fr;gap:2px;background:var(--card)}
 .shot.diagram{aspect-ratio:1180/1076;background:#fff;padding:0}
 .shot.diagram img{object-fit:contain}
+.shot.trio{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0;aspect-ratio:auto;background:var(--card)}
+.shot.trio img{width:100%;height:auto;object-fit:cover;aspect-ratio:4/5}
+.shot.trio img:first-child{grid-column:1/-1;aspect-ratio:16/9}
 .shot+.shot{margin-top:2px}
 .shot{aspect-ratio:16/8;background:repeating-linear-gradient(135deg,#E3E8F1 0 14px,#EBEFF6 14px 28px);
   display:grid;place-items:center;padding:12px;text-align:center;color:var(--muted);font-size:.9rem}
@@ -190,15 +193,15 @@ footer{max-width:1180px;margin:0 auto;padding:0 28px 60px;color:var(--muted);fon
             </div>
           </div>
           <div class="project">
-            <div class="shot duo">
+            <div class="shot trio">
+              <img src="images/record-player.jpg" alt="A 3D modeled wooden record player with a tonearm, made in Blender">
               <img src="images/speaker.jpg" alt="A 3D modeled wooden speaker cabinet made in Blender">
               <img src="images/guitar.jpg" alt="A 3D modeled acoustic guitar made in Blender">
             </div>
             <div class="body">
               <h3>Blender Props Project</h3>
               <p class="kind">3D modeling in Blender</p>
-              <span class="status">Record player in progress</span>
-              <p class="desc">A class assignment where I designed three similar items as 3D props. The speaker and the guitar are finished, and I am working on the record player.</p>
+              <p class="desc">A class assignment where I designed three similar items as 3D props: a record player, a speaker, and a guitar.</p>
               <ul class="tags"><li>Blender</li><li>3D modeling</li><li>Props</li></ul>
             </div>
           </div>
